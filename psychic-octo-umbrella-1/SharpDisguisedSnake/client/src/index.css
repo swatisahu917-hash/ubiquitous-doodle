@@ -1,0 +1,426 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* DARK MONOCHROME THEME - Code X */
+:root {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  --background: 0 0% 0%;
+  --foreground: 0 0% 94%;
+  --border: 0 0% 11%;
+  --card: 0 0% 3.9%;
+  --card-foreground: 0 0% 94%;
+  --card-border: 0 0% 11%;
+  --sidebar: 0 0% 3.9%;
+  --sidebar-foreground: 0 0% 85%;
+  --sidebar-border: 0 0% 11%;
+  --sidebar-primary: 0 0% 100%;
+  --sidebar-primary-foreground: 0 0% 0%;
+  --sidebar-accent: 0 0% 15%;
+  --sidebar-accent-foreground: 0 0% 94%;
+  --sidebar-ring: 0 0% 100%;
+  --popover: 0 0% 6.7%;
+  --popover-foreground: 0 0% 94%;
+  --popover-border: 0 0% 15%;
+  --primary: 0 0% 100%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 0 0% 15%;
+  --secondary-foreground: 0 0% 71%;
+  --muted: 0 0% 6.7%;
+  --muted-foreground: 0 0% 53%;
+  --accent: 0 0% 25%;
+  --accent-foreground: 0 0% 94%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --input: 0 0% 15%;
+  --ring: 0 0% 100%;
+  --chart-1: 0 0% 80%;
+  --chart-2: 0 0% 65%;
+  --chart-3: 0 0% 50%;
+  --chart-4: 0 0% 35%;
+  --chart-5: 0 0% 20%;
+
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --radius: .375rem;
+  --shadow-2xs: 0px 1px 2px 0px rgba(0,0,0,0.5);
+  --shadow-xs: 0px 1px 3px 0px rgba(0,0,0,0.5);
+  --shadow-sm: 0px 2px 4px 0px rgba(0,0,0,0.6);
+  --shadow: 0px 4px 6px -1px rgba(0,0,0,0.6);
+  --shadow-md: 0px 4px 8px -1px rgba(0,0,0,0.7);
+  --shadow-lg: 0px 8px 16px -2px rgba(0,0,0,0.8);
+  --shadow-xl: 0px 16px 32px -4px rgba(0,0,0,0.9);
+  --shadow-2xl: 0px 24px 48px -8px rgba(0,0,0,1);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  --primary-border: hsl(0 0% 88%);
+  --secondary-border: hsl(0 0% 20%);
+  --muted-border: hsl(0 0% 11%);
+  --accent-border: hsl(0 0% 30%);
+  --destructive-border: hsl(0 72% 52%);
+  --sidebar-primary-border: hsl(0 0% 88%);
+  --sidebar-accent-border: hsl(0 0% 20%);
+}
+
+.dark {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  --background: 0 0% 0%;
+  --foreground: 0 0% 94%;
+  --border: 0 0% 11%;
+  --card: 0 0% 3.9%;
+  --card-foreground: 0 0% 94%;
+  --card-border: 0 0% 11%;
+  --sidebar: 0 0% 3.9%;
+  --sidebar-foreground: 0 0% 85%;
+  --sidebar-border: 0 0% 11%;
+  --sidebar-primary: 0 0% 100%;
+  --sidebar-primary-foreground: 0 0% 0%;
+  --sidebar-accent: 0 0% 15%;
+  --sidebar-accent-foreground: 0 0% 94%;
+  --sidebar-ring: 0 0% 100%;
+  --popover: 0 0% 6.7%;
+  --popover-foreground: 0 0% 94%;
+  --popover-border: 0 0% 15%;
+  --primary: 0 0% 100%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 0 0% 15%;
+  --secondary-foreground: 0 0% 71%;
+  --muted: 0 0% 6.7%;
+  --muted-foreground: 0 0% 53%;
+  --accent: 0 0% 25%;
+  --accent-foreground: 0 0% 94%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --input: 0 0% 15%;
+  --ring: 0 0% 100%;
+  --chart-1: 0 0% 80%;
+  --chart-2: 0 0% 65%;
+  --chart-3: 0 0% 50%;
+  --chart-4: 0 0% 35%;
+  --chart-5: 0 0% 20%;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { @apply dark; }
+  body { @apply font-sans antialiased bg-background text-foreground overflow-hidden; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.08); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.18); }
+
+/* Syntax highlight tokens — VS Code Dark+ standard */
+.t-tag  { color: #4ec9b0; font-weight: 500; }        /* HTML tags: teal */
+.t-attr { color: #9cdcfe; }                           /* attributes / JSON keys: light blue */
+.t-str  { color: #ce9178; }                           /* strings: salmon/orange */
+.t-com  { color: #6a9955; font-style: italic; }      /* comments: green */
+.t-prop { color: #9cdcfe; }                           /* CSS properties: light blue */
+.t-val  { color: #ce9178; }                           /* CSS values: salmon */
+.t-sel  { color: #d7ba7d; font-weight: 500; }        /* CSS selectors: gold */
+.t-kw   { color: #569cd6; font-weight: 500; }        /* keywords: VS Code blue */
+.t-fn   { color: #dcdcaa; }                           /* function names: yellow */
+.t-num  { color: #b5cea8; }                           /* numbers: light green */
+
+/* ─── Resize Handle ──────────────────────────────────────────────────────── */
+.resize-handle-bar { background: #141414; transition: background .15s; }
+.resize-handle-grip { background: #2a2a2a; transition: background .15s; }
+div:hover > .resize-handle-bar { background: rgba(255,255,255,.18); }
+div:hover > .resize-handle-grip { background: rgba(255,255,255,.35); }
+
+/* ─── Surrounding Border Animation ──────────────────────────────────────── */
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.topbar-glow {
+  position: relative;
+}
+
+/* Rotating spotlight that traces all 4 edges */
+.topbar-glow::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--border-angle) at 50% 50%,
+    transparent 0deg,
+    rgba(255,255,255,0.55) 20deg,
+    rgba(255,255,255,0.15) 40deg,
+    transparent 70deg
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 1px;
+  animation: rotateBorderAngle 5s linear infinite;
+  border-radius: 1px;
+}
+
+/* Subtle ambient glow along all edges */
+.topbar-glow::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  border: 1px solid rgba(255,255,255,.04);
+  box-shadow:
+    0 0 20px rgba(255,255,255,.015) inset,
+    0 0 1px rgba(255,255,255,.06);
+  animation: ambientPulse 4s ease-in-out infinite;
+}
+
+@keyframes rotateBorderAngle {
+  to { --border-angle: 360deg; }
+}
+
+@keyframes ambientPulse {
+  0%, 100% { border-color: rgba(255,255,255,.04); box-shadow: 0 0 15px rgba(255,255,255,.01) inset; }
+  50%       { border-color: rgba(255,255,255,.09); box-shadow: 0 0 30px rgba(255,255,255,.03) inset; }
+}
+
+/* ─── Keyframe Library ───────────────────────────────────────────────────── */
+@keyframes spin    { to { transform: rotate(360deg); } }
+@keyframes spinRev { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+@keyframes pulse   { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes fadeUp  { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInLeft  { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(16px);  } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInUp    { from { opacity: 0; transform: translateY(16px);  } to { opacity: 1; transform: translateY(0); } }
+@keyframes msgIn   { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes blink   { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes glowCircle { 0%, 100% { stroke-opacity: .5; } 50% { stroke-opacity: 1; } }
+@keyframes glowPulse  { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); } 50% { box-shadow: 0 0 12px 2px rgba(255,255,255,.08); } }
+@keyframes borderGlow { 0%, 100% { border-color: #1c1c1c; } 50% { border-color: #3a3a3a; } }
+@keyframes sparkle    { 0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; } 50% { transform: scale(1.15) rotate(10deg); opacity: .8; } }
+@keyframes scaleIn    { from { transform: scale(.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes tabSlide   { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes gradientX  { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes floatY     { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes ripple     { 0% { transform: scale(0); opacity: .5; } 100% { transform: scale(4); opacity: 0; } }
+
+/* ─── Logo Animations ────────────────────────────────────────────────────── */
+.nav-ring-outer { animation: spin 12s linear infinite; transform-origin: 40px 40px; }
+.nav-ring-inner { animation: spinRev 8s linear infinite; transform-origin: 40px 40px; }
+.nav-circle     { animation: glowCircle 2.5s ease-in-out infinite; }
+.dot-busy       { animation: pulse .6s infinite; }
+
+/* ─── Panel Entrance Animations ─────────────────────────────────────────── */
+.panel-enter-left  { animation: slideInLeft  .35s cubic-bezier(.2,0,.1,1) both; }
+.panel-enter-right { animation: slideInRight .35s cubic-bezier(.2,0,.1,1) both; }
+.panel-enter-up    { animation: slideInUp    .3s  cubic-bezier(.2,0,.1,1) both; }
+.scale-enter       { animation: scaleIn      .25s cubic-bezier(.2,0,.1,1) both; }
+
+/* ─── Sidebar Icon Hover ─────────────────────────────────────────────────── */
+.sb-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all .2s cubic-bezier(.2,0,.1,1);
+  border: 1px solid transparent; position: relative; overflow: hidden;
+}
+.sb-icon::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.12), transparent 70%);
+  opacity: 0; transition: opacity .2s;
+}
+.sb-icon:hover { transform: scale(1.08); border-color: rgba(255,255,255,.12); }
+.sb-icon:hover::after { opacity: 1; }
+.sb-icon.active {
+  background: rgba(255,255,255,.07);
+  border-color: rgba(255,255,255,.14);
+  box-shadow: 0 0 16px rgba(255,255,255,.06);
+}
+.sb-icon:active { transform: scale(.94); }
+
+/* ─── File Item Hover ────────────────────────────────────────────────────── */
+.file-item {
+  position: relative; overflow: hidden; transition: all .18s ease;
+}
+.file-item::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 100%;
+  background: linear-gradient(90deg, rgba(255,255,255,.04) 0%, transparent 60%);
+  transform: translateX(-100%); transition: transform .25s ease;
+}
+.file-item:hover::before { transform: translateX(0); }
+
+/* ─── Tab Active Indicator ───────────────────────────────────────────────── */
+.editor-tab {
+  position: relative; cursor: pointer; transition: all .18s ease;
+  display: flex; align-items: center; gap: 8px; padding: 0 16px;
+  font-size: 11.5px; font-family: var(--font-mono); white-space: nowrap;
+  border-right: 1px solid #1c1c1c; flex-shrink: 0;
+}
+.editor-tab .tab-indicator {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  transform-origin: left; transform: scaleX(0);
+  transition: transform .22s cubic-bezier(.2,0,.1,1);
+}
+.editor-tab.active .tab-indicator { transform: scaleX(1); animation: tabSlide .22s cubic-bezier(.2,0,.1,1) both; }
+
+/* ─── Button Glow Hover ──────────────────────────────────────────────────── */
+.btn-glow {
+  position: relative; overflow: hidden;
+  transition: all .2s cubic-bezier(.2,0,.1,1);
+}
+.btn-glow:hover { transform: translateY(-1px); }
+.btn-glow:active { transform: translateY(0) scale(.96); }
+.btn-glow::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(255,255,255,.12), transparent 60%);
+  opacity: 0; transition: opacity .2s;
+}
+.btn-glow:hover::before { opacity: 1; }
+
+/* ─── Ripple Effect ──────────────────────────────────────────────────────── */
+.ripple-container { position: relative; overflow: hidden; }
+.ripple {
+  position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,.12);
+  animation: ripple .5s linear;
+  pointer-events: none;
+}
+
+/* ─── Textarea Animated Border ───────────────────────────────────────────── */
+.prompt-area:focus { animation: borderGlow 2s ease-in-out infinite; }
+
+/* ─── Gen Progress Bar ───────────────────────────────────────────────────── */
+.gen-bar {
+  background: linear-gradient(90deg, #fff, rgba(255,255,255,.6), #fff);
+  animation: shimmer 1.2s linear infinite;
+  background-size: 200% 100%;
+  box-shadow: 0 0 8px rgba(255,255,255,.4);
+}
+
+/* ─── Message Animations ─────────────────────────────────────────────────── */
+.msg-in { animation: msgIn .28s cubic-bezier(.2,0,.1,1) both; }
+
+/* ─── Suggestion Chips Hover ─────────────────────────────────────────────── */
+.suggest-chip {
+  transition: all .18s ease; cursor: pointer;
+  border: 1px solid #1c1c1c;
+  position: relative; overflow: hidden;
+}
+.suggest-chip::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.06), transparent);
+  opacity: 0; transition: opacity .18s;
+}
+.suggest-chip:hover { border-color: #3a3a3a; transform: translateY(-1px); }
+.suggest-chip:hover::after { opacity: 1; }
+
+/* ─── Template Card Hover ────────────────────────────────────────────────── */
+.tmpl-card {
+  transition: all .25s cubic-bezier(.2,0,.1,1);
+  cursor: pointer; position: relative; overflow: hidden;
+}
+.tmpl-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.05), transparent 50%);
+  opacity: 0; transition: opacity .25s;
+}
+.tmpl-card:hover { transform: translateY(-3px) scale(1.01); }
+.tmpl-card:hover::before { opacity: 1; }
+.tmpl-card:active { transform: translateY(0) scale(.98); }
+
+/* ─── AI Panel Sparkle Icon ──────────────────────────────────────────────── */
+.sparkle-icon { animation: sparkle 2.5s ease-in-out infinite; }
+
+/* ─── Status Bar Busy Shimmer ────────────────────────────────────────────── */
+.status-bar-busy {
+  background: linear-gradient(90deg, #0a0a0a, #111, #0a0a0a);
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* ─── Cursor Blink ───────────────────────────────────────────────────────── */
+.cursor-blink::after {
+  content: '▋';
+  animation: blink .9s infinite;
+  color: rgba(255,255,255,.5);
+  margin-left: 2px;
+}
+
+/* ─── New Chat Button ────────────────────────────────────────────────────── */
+.new-chat-btn {
+  transition: all .2s ease;
+  position: relative; overflow: hidden;
+}
+.new-chat-btn:hover { background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.18) !important; }
+.new-chat-btn:active { transform: scale(.95); }
+
+/* ─── Icon Button Premium ────────────────────────────────────────────────── */
+.icon-btn {
+  width: 28px; height: 28px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #1c1c1c; background: transparent;
+  color: #444; cursor: pointer;
+  transition: all .18s cubic-bezier(.2,0,.1,1);
+}
+.icon-btn:hover {
+  border-color: #3a3a3a; color: #aaa;
+  background: rgba(255,255,255,.04);
+  transform: scale(1.08);
+}
+.icon-btn:active { transform: scale(.92); }
+
+@layer utilities {
+  .no-default-hover-elevate {}
+  .no-default-active-elevate {}
+  .toggle-elevate::before,
+  .toggle-elevate-2::before {
+    content: ""; pointer-events: none; position: absolute; inset: 0px;
+    border-radius: inherit; z-index: -1;
+  }
+  .toggle-elevate.toggle-elevated::before { background-color: var(--elevate-2); }
+  .border.toggle-elevate::before { inset: -1px; }
+  .hover-elevate:not(.no-default-hover-elevate),
+  .active-elevate:not(.no-default-active-elevate),
+  .hover-elevate-2:not(.no-default-hover-elevate),
+  .active-elevate-2:not(.no-default-active-elevate) {
+    position: relative; z-index: 0;
+  }
+  .hover-elevate:not(.no-default-hover-elevate)::after,
+  .active-elevate:not(.no-default-active-elevate)::after,
+  .hover-elevate-2:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:not(.no-default-active-elevate)::after {
+    content: ""; pointer-events: none; position: absolute; inset: 0px;
+    border-radius: inherit; z-index: 999;
+  }
+  .hover-elevate:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate:active:not(.no-default-active-elevate)::after { background-color: var(--elevate-1); }
+  .hover-elevate-2:hover:not(.no-default-hover-elevate)::after,
+  .active-elevate-2:active:not(.no-default-active-elevate)::after { background-color: var(--elevate-2); }
+  .border.hover-elevate:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate:not(.no-active-interaction-elevate)::after,
+  .border.hover-elevate-2:not(.no-hover-interaction-elevate)::after,
+  .border.active-elevate-2:not(.no-active-interaction-elevate)::after { inset: -1px; }
+  input[type="search"]::-webkit-search-cancel-button { @apply hidden; }
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+}
